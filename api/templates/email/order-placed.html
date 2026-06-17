@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><meta charset="UTF-8"></head>
+<body style="font-family: 'Sarabun', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <h2>คำสั่งซื้อ #{{.ReceiptNo}} สำเร็จ</h2>
+  <p>สวัสดี {{.CustomerName}},</p>
+  <p>คำสั่งซื้อของคุณอยู่ในสถานะ <strong>รอชำระเงิน</strong></p>
+
+  <h3>รายการสินค้า</h3>
+  <table style="width: 100%; border-collapse: collapse;">
+    <tr style="border-bottom: 1px solid #e5e5e5;">
+      <th style="text-align: left; padding: 8px;">สินค้า</th>
+      <th style="text-align: right; padding: 8px;">ราคา</th>
+      <th style="text-align: center; padding: 8px;">จำนวน</th>
+      <th style="text-align: right; padding: 8px;">รวม</th>
+    </tr>
+    {{range .Items}}
+    <tr style="border-bottom: 1px solid #f0f0f0;">
+      <td style="padding: 8px;">{{.Label}}</td>
+      <td style="text-align: right; padding: 8px;">{{.Price}}</td>
+      <td style="text-align: center; padding: 8px;">{{.Quantity}}</td>
+      <td style="text-align: right; padding: 8px;">{{.Price}}</td>
+    </tr>
+    {{end}}
+  </table>
+
+  <p style="margin-top: 20px;">
+    ยอดรวม: <strong>{{.GrandTotal}} บาท</strong>
+  </p>
+
+  <p>กรุณาโอนเงินภายใน 48 ชั่วโมง แล้วอัปโหลดสลิปผ่านลิงก์ด้านล่าง:</p>
+  <p><a href="{{.OrderLink}}" style="background: #18181b; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block;">อัปโหลดสลิป</a></p>
+</body>
+</html>
